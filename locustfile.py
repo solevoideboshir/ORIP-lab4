@@ -1,20 +1,18 @@
-import json
 from locust import HttpUser, task, between
 
 class HousingUser(HttpUser):
-    wait_time = between(0.1, 0.5)  # интервал между запросами от одного пользователя
+    wait_time = between(0.1, 0.5)
 
     @task
-    def predict_housing(self):
-        # Пример валидного payload для California Housing 
+    def predict_load(self):
         payload = {
-            "MedInc": 3.85,
-            "HouseAge": 28.0,
-            "AveRooms": 5.2,
-            "AveBedrms": 1.05,
-            "Population": 1420.0,
-            "AveOccup": 3.1,
-            "Latitude": 34.05,
-            "Longitude": -118.24
+            "longitude": -122.23,
+            "latitude": 37.88,
+            "housing_median_age": 41.0,
+            "total_rooms": 880.0,
+            "total_bedrooms": 129.0,
+            "population": 322.0,
+            "households": 126.0,
+            "median_income": 8.3252
         }
-        self.client.post("/predict", json=payload)
+        self.client.post("/v1/predict", json=payload)

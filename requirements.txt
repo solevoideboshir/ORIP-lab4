@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pydantic
+onnxruntime>=1.16.0
+prometheus-client
+numpy
+pandas
