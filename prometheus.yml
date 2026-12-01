@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'housing-api'
+    static_configs:
+      - targets: ['housing-api:8000']
